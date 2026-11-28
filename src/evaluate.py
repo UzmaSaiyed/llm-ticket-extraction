@@ -42,12 +42,13 @@ def main() -> None:
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--out", default="outputs")
     parser.add_argument("--adapter", default=None, help="folder of a trained LoRA adapter")
+    parser.add_argument("--data-file", default=None, help="score this file instead of a split")
     args = parser.parse_args()
 
     if args.split == "test" and not args.final:
         parser.error("The test set is only for final results. Add --final to run it.")
 
-    df = pd.read_json(f"data/{args.split}.jsonl", lines=True)
+    df = pd.read_json(args.data_file or f"data/{args.split}.jsonl", lines=True)
     if args.limit:
         df = df.head(args.limit)
 
@@ -69,7 +70,8 @@ def main() -> None:
     out_dir = Path(args.out)
     out_dir.mkdir(exist_ok=True)
     label = Path(args.adapter).name if args.adapter else args.model.split("/")[-1]
-    name = f"{label}_{args.prompt}_{args.split}"
+    source = Path(args.data_file).stem if args.data_file else args.split
+    name = f"{label}_{args.prompt}_{source}"
     df.assign(prediction=predictions).to_json(
         out_dir / f"{name}_predictions.jsonl", orient="records", lines=True, force_ascii=False
     )
