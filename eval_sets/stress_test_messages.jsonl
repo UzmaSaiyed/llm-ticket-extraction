@@ -1,0 +1,54 @@
+{"text": "Hi, I have been shopping as a guest for months and want to finally make a proper account so my orders are saved. What do I need to do?", "category": "ACCOUNT", "intent": "create_account"}
+{"text": "Can you walk me through signing up for a new account using my work email?", "category": "ACCOUNT", "intent": "create_account"}
+{"text": "I'm not using this shop anymore and I would like my account and all my details removed completely. How do I go about that?", "category": "ACCOUNT", "intent": "delete_account"}
+{"text": "Please close my account. I don't want to receive anything from you again.", "category": "ACCOUNT", "intent": "delete_account"}
+{"text": "My phone number has changed and the one on my profile is old. Where can I update it?", "category": "ACCOUNT", "intent": "edit_account"}
+{"text": "I made a typo in my surname when I registered. Can you help me correct my profile details?", "category": "ACCOUNT", "intent": "edit_account"}
+{"text": "I'm on the basic plan right now, but I'd like to move to the premium account. How do I switch?", "category": "ACCOUNT", "intent": "switch_account"}
+{"text": "Is it possible to change my account from personal to business? I need to put a company name on my orders now.", "category": "ACCOUNT", "intent": "switch_account"}
+{"text": "I've tried to register three times today and every time the form just says error after I press submit. Nothing is working.", "category": "ACCOUNT", "intent": "registration_problems"}
+{"text": "I keep trying to register but the confirmation email never arrives, so the registration never completes.", "category": "ACCOUNT", "intent": "registration_problems"}
+{"text": "I can't log in anymore because I forgot my password and the reset link is not coming to my inbox.", "category": "ACCOUNT", "intent": "recover_password"}
+{"text": "Locked out of my account since yesterday, need to reset my password, how?", "category": "ACCOUNT", "intent": "recover_password"}
+{"text": "I ordered a jacket this morning by mistake, order 48213. Please cancel it before it gets shipped.", "category": "ORDER", "intent": "cancel_order"}
+{"text": "Please stop my order from going through, I found the same item cheaper elsewhere and don't need it anymore.", "category": "ORDER", "intent": "cancel_order"}
+{"text": "I just placed an order for a size M shirt but I need a size L. Can I change the order before it ships?", "category": "ORDER", "intent": "change_order"}
+{"text": "Is it still possible to add another item to my order from last night, or swap the colour of the one in it?", "category": "ORDER", "intent": "change_order"}
+{"text": "I'd like to buy the grey standing desk and two monitor arms. How do I order them?", "category": "ORDER", "intent": "place_order"}
+{"text": "I want to place an order for 10 notebooks for my team. Can you guide me through ordering?", "category": "ORDER", "intent": "place_order"}
+{"text": "My parcel was supposed to be here three days ago. Where is order 77120 right now?", "category": "ORDER", "intent": "track_order"}
+{"text": "Can you tell me the current status of my order? I haven't heard anything since I paid.", "category": "ORDER", "intent": "track_order"}
+{"text": "Before I buy, I'd like to know under what conditions you accept returns and give money back.", "category": "REFUND", "intent": "check_refund_policy"}
+{"text": "What is your refund policy for items that arrive damaged? How many days do I have?", "category": "REFUND", "intent": "check_refund_policy"}
+{"text": "The headphones I received are faulty and I want my money back, not a replacement. How do I request a refund?", "category": "REFUND", "intent": "get_refund"}
+{"text": "This product is not what was advertised. I want a full refund, please start the process.", "category": "REFUND", "intent": "get_refund"}
+{"text": "You confirmed my refund ten days ago but I still don't see the money in my account. What is its status?", "category": "REFUND", "intent": "track_refund"}
+{"text": "Is there any update on the refund for my cancelled order? I'd like to know when it will arrive.", "category": "REFUND", "intent": "track_refund"}
+{"text": "What are your customer service opening hours, and is there a phone number I can use?", "category": "CONTACT", "intent": "contact_customer_service"}
+{"text": "How can I get in touch with your support team? I couldn't find a contact page anywhere.", "category": "CONTACT", "intent": "contact_customer_service"}
+{"text": "This chatbot is not understanding me at all. Please connect me with an actual person.", "category": "CONTACT", "intent": "contact_human_agent"}
+{"text": "I'd rather speak to a human agent about my problem, can you transfer me?", "category": "CONTACT", "intent": "contact_human_agent"}
+{"text": "I'd like to look at my invoice from last month to verify the amount I was charged.", "category": "INVOICE", "intent": "check_invoice"}
+{"text": "Where can I see the bills for my past orders in my account?", "category": "INVOICE", "intent": "check_invoice"}
+{"text": "Please email me a copy of the invoice for order 55012, my accounts department needs it.", "category": "INVOICE", "intent": "get_invoice"}
+{"text": "Could you send me the PDF bill for my last purchase? I need it for my tax records.", "category": "INVOICE", "intent": "get_invoice"}
+{"text": "Do you accept UPI or only cards? Which payment options do you have at checkout?", "category": "PAYMENT", "intent": "check_payment_methods"}
+{"text": "Can I pay by bank transfer or PayPal, or is it credit card only?", "category": "PAYMENT", "intent": "check_payment_methods"}
+{"text": "My card was charged twice for the same order and I can't see why. Please look into this payment problem.", "category": "PAYMENT", "intent": "payment_issue"}
+{"text": "I tried to pay but the payment keeps failing even though my bank says there is no problem on their side.", "category": "PAYMENT", "intent": "payment_issue"}
+{"text": "I am really unhappy with how my last order was handled. It arrived late and nobody replied to my emails. I want to file a formal complaint.", "category": "FEEDBACK", "intent": "complaint"}
+{"text": "I'd like to complain about the rude behaviour of one of your delivery staff yesterday.", "category": "FEEDBACK", "intent": "complaint"}
+{"text": "I loved the espresso machine I bought and I'd like to write a review. Where do I post it?", "category": "FEEDBACK", "intent": "review"}
+{"text": "How can I leave a star rating and a review for a product I received last week?", "category": "FEEDBACK", "intent": "review"}
+{"text": "What shipping options do you offer for my area, and is there an express choice?", "category": "DELIVERY", "intent": "delivery_options"}
+{"text": "Can I choose same-day delivery or pick up from a store instead of home delivery?", "category": "DELIVERY", "intent": "delivery_options"}
+{"text": "How many days will it normally take for my order to be delivered to Ahmedabad?", "category": "DELIVERY", "intent": "delivery_period"}
+{"text": "If I order today, when can I expect it to arrive? What is the usual delivery time?", "category": "DELIVERY", "intent": "delivery_period"}
+{"text": "I just realised I put my old address on my order. Can you change the delivery address to my new flat before it ships?", "category": "SHIPPING", "intent": "change_shipping_address"}
+{"text": "The address on my order has a wrong pin code, please correct it.", "category": "SHIPPING", "intent": "change_shipping_address"}
+{"text": "I'm new here and haven't saved a delivery address yet. How can I add one to my account?", "category": "SHIPPING", "intent": "set_up_shipping_address"}
+{"text": "I want to add my parents' house as a second shipping address for future orders. How do I set that up?", "category": "SHIPPING", "intent": "set_up_shipping_address"}
+{"text": "I'd like to receive your weekly newsletter with the discount offers. How can I subscribe?", "category": "SUBSCRIPTION", "intent": "newsletter_subscription"}
+{"text": "Please stop sending me your newsletter emails. How do I unsubscribe?", "category": "SUBSCRIPTION", "intent": "newsletter_subscription"}
+{"text": "If I cancel my order after it has been packed, will I be charged anything? What is the cancellation fee?", "category": "CANCEL", "intent": "check_cancellation_fee"}
+{"text": "How much do you charge to cancel a purchase? I need to know before I decide.", "category": "CANCEL", "intent": "check_cancellation_fee"}
