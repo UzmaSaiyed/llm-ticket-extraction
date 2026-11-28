@@ -37,3 +37,13 @@ def test_missing_field_lowers_recall_not_precision():
     result = score(['{"intent": "cancel_order"}'], [GOLD])
     assert result["field_precision"] == 1.0
     assert result["field_recall"] == 0.5
+
+
+def test_made_up_intent_is_flagged():
+    result = score(['{"category": "ORDER", "intent": "order_history"}'], [GOLD])
+    assert result["valid_intent_rate"] == 0.0
+
+
+def test_listed_intent_counts_as_valid():
+    result = score(['{"category": "ORDER", "intent": "track_order"}'], [GOLD])
+    assert result["valid_intent_rate"] == 1.0
