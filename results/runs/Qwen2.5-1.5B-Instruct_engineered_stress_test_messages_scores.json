@@ -1,0 +1,9 @@
+{
+  "json_validity": 1.0,
+  "exact_match": 0.5185185185185185,
+  "category_accuracy": 0.6481481481481481,
+  "intent_accuracy": 0.7222222222222222,
+  "field_precision": 0.6851851851851852,
+  "field_recall": 0.6851851851851852,
+  "field_f1": 0.6851851851851852
+}
