@@ -57,7 +57,8 @@ def main() -> None:
     parser.add_argument("--rank", type=int, default=16)
     parser.add_argument("--lr", type=float, default=2e-4)
     parser.add_argument("--epochs", type=int, default=2)
-    parser.add_argument("--train-size", type=int, default=None)
+    parser.add_argument("--per-intent", type=int, default=None,
+                        help="use only this many training examples per intent")
     parser.add_argument("--batch-size", type=int, default=8)
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
@@ -81,8 +82,8 @@ def main() -> None:
     model.print_trainable_parameters()
 
     df = pd.read_json("data/train.jsonl", lines=True)
-    if args.train_size:
-        df = df.head(args.train_size)
+    if args.per_intent:
+        df = df.groupby("intent").head(args.per_intent)
     train = [encode(tokenizer, r.text, r.category, r.intent) for r in df.itertuples()]
 
     out_dir = Path("checkpoints") / args.run_name
