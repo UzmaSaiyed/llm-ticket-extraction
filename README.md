@@ -36,7 +36,7 @@ Its valid-intent rate is always 1.0, because it can only choose from the 27 labe
 ## Data
 
 - Source: the Bitext customer-support dataset from Hugging Face (27 intents, grouped into 11 categories in `src/schema.py`). See the dataset card for its licence.
-- Cleaning: normalised the text, removed duplicates and messages with conflicting labels (26,872 to 23,984 messages).
+- Cleaning: duplicates and conflicting labels were found by comparing lowercased text with punctuation removed. The messages themselves are kept as written (whitespace trimmed). 26,872 messages became 23,984.
 - Split: stratified by intent, seed 42. Training uses 2,997 messages (111 per intent), validation 486 and test 486 (18 per intent each).
 - A TF-IDF similarity check (`src/leakage_check.py`) compares validation messages with training messages to find near-duplicates.
 
@@ -61,9 +61,11 @@ The final model was chosen on validation scores only: highest score, and the sma
 
 The fine-tuned model got 3 of the 54 stress messages wrong.
 
-- "Where can I see the bills for my past orders in my account?" Expected `check_invoice`, predicted `check_order_history`. The label is debatable, since the message mixes bills and past orders.
+- "Where can I see the bills for my past orders in my account?" Expected `check_invoice`, predicted `check_order_history`, which is not one of the 27 labels (this is the one invalid intent behind the 0.981). The expected label is also debatable, since the message mixes bills and past orders.
 - "If I cancel my order after it has been packed, will I be charged anything? What is the cancellation fee?" Expected `check_cancellation_fee`, predicted `cancel_order`. A real error: the message asks about a fee, but the model reacted to "cancel my order".
 - "How much do you charge to cancel a purchase? I need to know before I decide." The same mistake. The model also returned category `CANCEL` with intent `cancel_order`, a pair that does not exist in the schema, so the API would return `status: "unknown"` for it.
+
+The API would return `status: "unknown"` for two of the three. The second message gets a valid-looking but wrong answer (`ORDER / cancel_order`), which no output check can catch.
 
 The model confuses cancelling an order with asking about the cancellation fee. More training examples of fee questions could help, but that was not done, so the stress set stays a clean, unseen test.
 
