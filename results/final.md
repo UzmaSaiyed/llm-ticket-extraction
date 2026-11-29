@@ -6,6 +6,7 @@ Test set: 486 messages, never used for any decision. Stress set: 54 messages wri
 |---|---|---|---|---|---|
 | Original, simple prompt | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
 | Original, engineered prompt | 0.512 | 0.658 | 0.720 | 0.689 | 0.916 |
+| TF-IDF + logistic regression (no LLM) | 0.971 | 0.971 | 0.994 | 0.983 | 1.000 |
 | Fine-tuned (rank 4, 2,997 examples) | 0.992 | 0.992 | 0.998 | 0.995 | 0.998 |
 
-Stress set: original with engineered prompt 0.519 exact match; fine-tuned 0.944.
+Stress set (exact match): original with engineered prompt 0.519; TF-IDF + logistic regression 0.704; fine-tuned 0.944.

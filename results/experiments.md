@@ -15,4 +15,9 @@ All runs fine-tune Qwen2.5-1.5B-Instruct with LoRA on Colab T4. Defaults: 2 epoc
 
 The rule was fixed before the test set was used: highest validation score, and when runs are within 2 messages of each other, take the smaller adapter. That picks `n2997_rank4`. The stress set was not used to choose.
 
-##
+## What the runs show
+
+- Data size matters most: 108 examples is not enough (0.362), 297 already reaches 0.924, and 999 reaches 0.992.
+- After 999 examples, more data adds little on validation but helps on the different-style stress set.
+- Rank 4 matches rank 16 on validation (0.994 against 0.996, a one-message difference), so the smaller adapter was used.
+- Training for 1 epoch instead of 2 made almost no difference at rank 16.

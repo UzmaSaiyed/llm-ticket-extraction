@@ -1,0 +1,12 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "run_name": "rank16_lr2e-4_ep2",
+  "rank": 16,
+  "lr": 0.0002,
+  "epochs": 2,
+  "train_size": null,
+  "batch_size": 8,
+  "seed": 42,
+  "train_examples": 2997,
+  "train_loss": 0.024194369002176013
+}
