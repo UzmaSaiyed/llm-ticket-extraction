@@ -103,6 +103,8 @@ Invoke-RestMethod -Method Post -Uri http://localhost:8000/extract -ContentType "
 
 Endpoints: `GET /health` and `POST /extract` (text of 1 to 1000 characters). CPU inference works but is slow; a GPU is used automatically when available.
 
+Latency on a laptop CPU, in Docker, with 20 short messages after one warm-up request: median 4.75 s, slowest 5.21 s per request (`python -m src.measure_latency`). That is too slow for real traffic on CPU, so a GPU or a smaller model would be needed for production use.
+
 ## Reproduce
 
 ```
@@ -129,8 +131,10 @@ src/log_to_mlflow.py      logs saved runs to MLflow
 src/validation.py         checks model output against the schema
 src/extractor.py          loads the model and adapter
 src/service.py            FastAPI app
+src/measure_latency.py    times requests to the running service
 src/publish_adapter.py    uploads the adapter to Hugging Face
 eval_sets/                54-message stress set
 results/                  baselines, experiments, final scores
 tests/                    unit tests
+
 ```
