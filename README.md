@@ -57,6 +57,17 @@ The final model was chosen on validation scores only: highest score, and the sma
 
 ![MLflow runs](docs/mlflow_runs.png)
 
+## Error analysis
+
+The fine-tuned model got 3 of the 54 stress messages wrong.
+
+- "Where can I see the bills for my past orders in my account?" Expected `check_invoice`, predicted `check_order_history`. The label is debatable, since the message mixes bills and past orders.
+- "If I cancel my order after it has been packed, will I be charged anything? What is the cancellation fee?" Expected `check_cancellation_fee`, predicted `cancel_order`. A real error: the message asks about a fee, but the model reacted to "cancel my order".
+- "How much do you charge to cancel a purchase? I need to know before I decide." The same mistake. The model also returned category `CANCEL` with intent `cancel_order`, a pair that does not exist in the schema, so the API would return `status: "unknown"` for it.
+
+The model confuses cancelling an order with asking about the cancellation fee. More training examples of fee questions could help, but that was not done, so the stress set stays a clean, unseen test.
+
+
 ## Limits
 
 - The dataset is synthetic. The 0.992 test score is on messages written in the same style as the training data, so it is higher than real-world performance would be.
