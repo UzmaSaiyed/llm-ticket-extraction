@@ -10,3 +10,4 @@ docs
 mlruns
 mlflow.db
 tests
+models

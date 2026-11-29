@@ -4,8 +4,10 @@ __pycache__/
 .env
 mlruns/
 outputs/
-checkpoints/
+/checkpoints/
 *.safetensors
 *.bin
 data/
 mlflow.db
+/models/
+test_env/
