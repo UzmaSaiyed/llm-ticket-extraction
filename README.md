@@ -1,6 +1,6 @@
 # Support Message Extraction with a LoRA Fine-Tuned Qwen2.5-1.5B
 
-Fine-tunes a small open-source language model to read a customer-support message and return its category and intent as JSON. The fine-tuned model is compared with the original model on the same test set, and served through a FastAPI service in Docker.
+Fine-tunes a small open-source language model to read a customer-support message and return its category and intent as JSON. The fine-tuned model is compared with the original model and with a classic TF-IDF classifier on the same test set, and served through a FastAPI service in Docker.
 
 ```
 Input:  "I want my money back for order 123"
@@ -11,20 +11,32 @@ Output: {"status": "ok", "category": "REFUND", "intent": "get_refund"}
 
 Test set: 486 messages that were never used for any decision. The stress set is 54 messages in a different writing style, not used to choose settings.
 
+Metric meanings: exact match needs both category and intent correct. Field F1 scores each field separately. Valid-intent rate is the share of outputs whose intent is one of the 27 allowed labels.
+
 | Model | Test exact match | Intent | Category | Field F1 | Valid-intent rate |
 |---|---|---|---|---|---|
 | Original, simple prompt | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
 | Original, engineered prompt | 0.512 | 0.658 | 0.720 | 0.689 | 0.916 |
+| TF-IDF + logistic regression (no LLM) | 0.971 | 0.971 | 0.994 | 0.983 | 1.000 |
 | Fine-tuned (rank 4, 2,997 examples) | 0.992 | 0.992 | 0.998 | 0.995 | 0.998 |
 
-Stress set (exact match): original with engineered prompt 0.519, fine-tuned 0.944.
+Stress set (exact match): original with engineered prompt 0.519; TF-IDF + logistic regression 0.704; fine-tuned 0.944.
 
-Metric meanings: exact match needs both category and intent correct. Field F1 scores each field separately. Valid-intent rate is the share of outputs whose intent is one of the 27 allowed labels.
+### Comparison with a classic baseline
+
+A TF-IDF + logistic regression classifier (default settings, no tuning, trains in about a second on a laptop CPU) was scored with the same metrics.
+
+- On messages in the training style, it is close to the fine-tuned model: 0.971 against 0.992 exact match on the test set.
+- On the 54 different-style messages, it drops to 0.704 (38 correct), while the fine-tuned model gets 0.944 (51 correct).
+
+For this dataset alone, the simple classifier is already strong. The fine-tuned model's advantage is mainly robustness to different wording. The classifier was not tuned and the stress set is small, so treat the size of the gap as indicative.
+
+Its valid-intent rate is always 1.0, because it can only choose from the 27 labels. The LLM generates text, so it needs the output check in the API.
 
 ## Data
 
-- Source: the Bitext customer-support dataset from Hugging Face (27 intents, grouped into 11 categories in `src/schema.py`).
-- Cleaning: lowercased and normalised text, removed duplicates and messages with conflicting labels (26,872 to 23,984 messages).
+- Source: the Bitext customer-support dataset from Hugging Face (27 intents, grouped into 11 categories in `src/schema.py`). See the dataset card for its licence.
+- Cleaning: normalised the text, removed duplicates and messages with conflicting labels (26,872 to 23,984 messages).
 - Split: stratified by intent, seed 42. Training uses 2,997 messages (111 per intent), validation 486 and test 486 (18 per intent each).
 - A TF-IDF similarity check (`src/leakage_check.py`) compares validation messages with training messages to find near-duplicates.
 
@@ -48,7 +60,9 @@ The final model was chosen on validation scores only: highest score, and the sma
 ## Limits
 
 - The dataset is synthetic. The 0.992 test score is on messages written in the same style as the training data, so it is higher than real-world performance would be.
+- The category is determined by the intent (a fixed lookup in `src/schema.py`), so the task is effectively 27-way intent classification returned as JSON.
 - The 54 stress messages were drafted with AI help and reviewed by me. It is a small set, so one message changes the score by about 0.02. A few labels in it are debatable (for example, invoice-related messages).
+- Each run used one seed, so differences of one or two messages between runs are not meaningful.
 - The model can still return a label outside the 27 (valid-intent rate 0.998 on test, 0.981 on the stress set). The API therefore checks every output and returns `status: "unknown"` when the intent is not in the schema or does not match its category.
 - Not tested on real customer messages, other languages, or messages with several requests.
 
@@ -63,7 +77,7 @@ docker build -t ticket-extraction .
 docker run --rm -p 8000:8000 -v hf_cache:/root/.cache/huggingface ticket-extraction
 ```
 
-Without Docker (Python 3.11):
+Without Docker (Python 3.11, as in the Docker image):
 
 ```
 pip install -r requirements-serve.txt
@@ -84,27 +98,28 @@ Endpoints: `GET /health` and `POST /extract` (text of 1 to 1000 characters). CPU
 pip install -r requirements.txt
 python -m src.prepare_data
 python -m pytest
-python -m src.evaluate --split validation --prompt engineered
+python -m src.classic_baseline
 ```
 
-Training was run on a Colab T4 with `python -m src.train --run-name n2997_rank4 --rank 4`. The test set is only used with the `--final` flag in `src.evaluate`.
+The LLM steps need a GPU and `pip install -r requirements-serve.txt`. Training and the LLM evaluation were run on a Colab T4: `python -m src.train --run-name n2997_rank4 --rank 4`, then `python -m src.evaluate --split validation --prompt engineered`. The test set is only used with the `--final` flag in `src.evaluate` and in `src.classic_baseline`.
 
 ## Project structure
 
 ```
-src/schema.py          intents and categories
-src/prepare_data.py    cleaning and splitting
-src/prompts.py         simple and engineered prompts
-src/metrics.py         exact match, field F1, JSON validity
-src/evaluate.py        scores a model or adapter on a split
-src/train.py           LoRA training
-src/leakage_check.py   near-duplicate check
-src/log_to_mlflow.py   logs saved runs to MLflow
-src/validation.py      checks model output against the schema
-src/extractor.py       loads the model and adapter
-src/service.py         FastAPI app
-src/publish_adapter.py uploads the adapter to Hugging Face
-eval_sets/             54-message stress set
-results/               baselines, experiments, final scores
-tests/                 unit tests
+src/schema.py             intents and categories
+src/prepare_data.py       cleaning and splitting
+src/prompts.py            simple and engineered prompts
+src/metrics.py            exact match, field F1, JSON validity
+src/evaluate.py           scores a model or adapter on a split
+src/classic_baseline.py   TF-IDF + logistic regression baseline
+src/train.py              LoRA training
+src/leakage_check.py      near-duplicate check
+src/log_to_mlflow.py      logs saved runs to MLflow
+src/validation.py         checks model output against the schema
+src/extractor.py          loads the model and adapter
+src/service.py            FastAPI app
+src/publish_adapter.py    uploads the adapter to Hugging Face
+eval_sets/                54-message stress set
+results/                  baselines, experiments, final scores
+tests/                    unit tests
 ```
