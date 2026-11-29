@@ -7,7 +7,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from src.prompts import build_prompt
 
 BASE_MODEL = os.getenv("BASE_MODEL", "Qwen/Qwen2.5-1.5B-Instruct")
-ADAPTER_PATH = os.getenv("ADAPTER_PATH", "models/n2997_rank4")
+ADAPTER_PATH = os.environ.get("ADAPTER_PATH", "UzmaSaiyed/ticket-extraction-lora")
 
 
 class Extractor:

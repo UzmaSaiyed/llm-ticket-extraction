@@ -8,8 +8,7 @@ RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/wh
     && pip install --no-cache-dir -r requirements-serve.txt
 
 COPY src ./src
-COPY models ./models
 
-ENV ADAPTER_PATH=models/n2997_rank4
+ENV ADAPTER_PATH=UzmaSaiyed/ticket-extraction-lora
 EXPOSE 8000
 CMD ["uvicorn", "src.service:app", "--host", "0.0.0.0", "--port", "8000"]
