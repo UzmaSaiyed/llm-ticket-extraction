@@ -1,0 +1,12 @@
+venv
+.venv
+.git
+__pycache__
+data
+outputs
+checkpoints
+results
+docs
+mlruns
+mlflow.db
+tests
